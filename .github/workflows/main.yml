@@ -25,6 +25,7 @@ jobs:
 
       - name: Run script
         run: |
-          python mm.py
+          python checker_v2.py
+  
         env:
           DISPLAY: ""
