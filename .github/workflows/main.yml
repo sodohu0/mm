@@ -1,0 +1,30 @@
+name: Run Mailforspam
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'   # har 6 ghante auto-run
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install requests httpx "httpx[http2]" cfonts
+
+      - name: Run script
+        run: |
+          python mm.py
+        env:
+          DISPLAY: ""
